@@ -85,8 +85,10 @@ NEXT_PUBLIC_SENTRY_DSN=https://...@o0.ingest.sentry.io/0
 # Billing (Stripe) — sin estas vars los endpoints responden 503 y el plan queda manual
 STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...      # firma del webhook /api/billing/webhook
-STRIPE_PRICE_PRO=price_...           # price mensual del plan Pro
-STRIPE_PRICE_BUSINESS=price_...      # price mensual del plan Business
+STRIPE_PRICE_STARTER=price_...       # price mensual del plan Starter
+STRIPE_PRICE_EXECUTIVE=price_...     # price mensual del plan Executive
+STRIPE_PRICE_PRO=price_...           # plan legacy Pro (compatibilidad)
+STRIPE_PRICE_BUSINESS=price_...      # plan legacy Business (compatibilidad)
 ```
 
 > **Seguridad del webhook:** en produccion `META_APP_SECRET` es obligatorio — sin el, el
@@ -101,7 +103,7 @@ STRIPE_PRICE_BUSINESS=price_...      # price mensual del plan Business
 ```bash
 # 1. Clonar el repositorio
 git clone <url-del-repo>
-cd Inmobiliaria
+cd xelera
 
 # 2. Instalar dependencias del frontend
 cd frontend
@@ -219,6 +221,13 @@ Tablas principales:
 | `pipeline_stages` | Etapas del pipeline de ventas |
 | `profiles` | Usuarios de la plataforma |
 | `products` | Productos/servicios por org |
+| `lead_memories` | Hechos persistentes de cada cliente (memoria de largo plazo) |
+| `knowledge_chunks` | Fragmentos con embedding para el RAG (pgvector) |
+| `appointments` | Citas agendadas por el agente |
+| `inbound_message_buffer` | Cola de mensajes entrantes (debounce) |
+| `analytics_events` / `daily_org_metrics` | Eventos y métricas diarias consolidadas |
+| `ai_usage_log` | Consumo y costo de IA por organización |
+| `automation_rules` / `automation_runs` | Reglas y ejecuciones de automatizaciones |
 
 ## Scripts Disponibles
 
